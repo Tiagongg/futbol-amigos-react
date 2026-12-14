@@ -15,6 +15,7 @@ import { TeamsPage } from './pages/TeamsPage';
 import { TopScorersPage } from './pages/TopScorersPage';
 import { TournamentsPage } from './pages/TournamentsPage';
 import { VerifyEmailPage } from './pages/VerifyEmailPage';
+import { WrappedPage } from './pages/WrappedPage';
 
 function TeamAppRoutes() {
   return (
@@ -28,6 +29,8 @@ function TeamAppRoutes() {
         <Route path="/matches/:matchId" element={<MatchDetailPage />} />
         <Route path="/scorers" element={<TopScorersPage />} />
         <Route path="/scorers/:format/:playerId" element={<ScorerHistoryPage />} />
+        <Route path="/wrapped" element={<WrappedPage />} />
+        <Route path="/wrapped/:playerId" element={<WrappedPage />} />
       </Routes>
     </TeamProvider>
   );

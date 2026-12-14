@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 interface PlayerAvatarProps {
   name: string;
   imageUri?: string | null;
@@ -5,6 +7,7 @@ interface PlayerAvatarProps {
 }
 
 export function PlayerAvatar({ name, imageUri, size = 44 }: PlayerAvatarProps) {
+  const [failedUri, setFailedUri] = useState<string | null>(null);
   const initials = name
     .trim()
     .split(/\s+/)
@@ -13,7 +16,7 @@ export function PlayerAvatar({ name, imageUri, size = 44 }: PlayerAvatarProps) {
     .slice(0, 2)
     .toUpperCase();
 
-  if (imageUri) {
+  if (imageUri && imageUri !== failedUri) {
     return (
       <img
         className="player-avatar"
@@ -22,6 +25,7 @@ export function PlayerAvatar({ name, imageUri, size = 44 }: PlayerAvatarProps) {
         width={size}
         height={size}
         style={{ width: size, height: size }}
+        onError={() => setFailedUri(imageUri)}
       />
     );
   }

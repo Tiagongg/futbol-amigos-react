@@ -5,6 +5,7 @@ import { FormatToggle } from '../components/FormatToggle';
 import { PlayerListItem } from '../components/PlayerListItem';
 import { useAuth } from '../context/AuthContext';
 import { useTeam } from '../context/TeamContext';
+import { wrappedYear } from '../logic/wrapped';
 import { MATCH_FORMAT_LABEL } from '../types/models';
 
 export function PlayersPage() {
@@ -23,6 +24,7 @@ export function PlayersPage() {
   const progress = team.squadSize
     ? Math.min(1, team.selectedCount / team.squadSize)
     : 0;
+  const year = wrappedYear(team.savedMatches);
 
   return (
     <AppShell
@@ -31,9 +33,16 @@ export function PlayersPage() {
       showTournamentsLink
       showSignOut
       actions={
-        <Link className="btn btn-secondary btn-sm" to="/matches">
-          Partidos ({team.savedMatches.length})
-        </Link>
+        <>
+          {year ? (
+            <Link className="btn btn-wrapped btn-sm" to="/wrapped">
+              Wrapped {year}
+            </Link>
+          ) : null}
+          <Link className="btn btn-secondary btn-sm" to="/matches">
+            Partidos ({team.savedMatches.length})
+          </Link>
+        </>
       }
     >
       <ToastMessages />
